@@ -1,0 +1,15 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ControleDespesas.Views.LancamentosPage">
+<Grid Padding="20" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" RowSpacing="12">
+ <Label Text="Lançamentos" FontSize="26" FontAttributes="Bold"/>
+ <SearchBar Grid.Row="1" x:Name="txBusca" Placeholder="Pesquisar por nome" TextChanged="Buscar_TextChanged"/>
+ <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8">
+  <Picker x:Name="pkTipo" Title="Tipo" SelectedIndexChanged="Filtro_Changed"/>
+  <Picker Grid.Column="1" x:Name="pkPeriodo" Title="Período" SelectedIndexChanged="Filtro_Changed"/>
+ </Grid>
+ <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8"><Picker x:Name="pkSituacao" Title="Situação" SelectedIndexChanged="Filtro_Changed"/><Button Grid.Column="1" Text="Limpar" Clicked="Limpar_Clicked" BackgroundColor="#60786D"/></Grid>
+ <ListView Grid.Row="4" x:Name="lista" ItemsSource="{Binding Itens}" ItemSelected="Selecionar_ItemSelected" BackgroundColor="White" SeparatorColor="#E0E9E4" HasUnevenRows="True" SelectionMode="Single">
+  <ListView.ItemTemplate><DataTemplate><TextCell TextColor="#243B34" DetailColor="{Binding CorTipo}" Text="{Binding Nome}" Detail="{Binding Detalhes}"/></DataTemplate></ListView.ItemTemplate>
+ </ListView>
+ <Grid Grid.Row="5" ColumnDefinitions="*,*" ColumnSpacing="10"><Button Text="Novo" Clicked="Novo_Clicked"/><Button Grid.Column="1" BackgroundColor="#60786D" Text="Voltar" Clicked="Outro_Clicked"/></Grid>
+</Grid>
+</ContentPage>

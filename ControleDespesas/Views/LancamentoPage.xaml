@@ -1,0 +1,13 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ControleDespesas.Views.LancamentoPage">
+<ScrollView><VerticalStackLayout Padding="24" Spacing="10">
+ <Label x:Name="lbTitulo" FontSize="24" FontAttributes="Bold" Text="Lançamento"/>
+ <Label Text="Descrição"/><Entry x:Name="txNome" Placeholder="Ex.: Mercado"/>
+ <Label Text="Valor (R$)"/><Entry x:Name="txValor" Keyboard="Numeric" Placeholder="0,00"/>
+ <Label Text="Data"/><DatePicker x:Name="dpData"/>
+ <Grid ColumnDefinitions="*,*"><RadioButton x:Name="rbDespesa" GroupName="tipo" Content="Despesa" IsChecked="True"/><RadioButton Grid.Column="1" x:Name="rbReceita" GroupName="tipo" Content="Receita"/></Grid>
+ <Label Text="Categoria"/><Picker x:Name="pkCategoria" Title="Selecione" ItemDisplayBinding="{Binding Nome}"/>
+ <Label Text="Forma de pagamento"/><Picker x:Name="pkForma" Title="Selecione" ItemDisplayBinding="{Binding Nome}"/>
+ <HorizontalStackLayout><CheckBox x:Name="ckPago"/><Label Text="Pagamento ou recebimento efetuado" VerticalOptions="Center"/></HorizontalStackLayout>
+ <Button x:Name="btSalvar" Text="Salvar" Clicked="Salvar_Clicked" IsEnabled="False"/><Button BackgroundColor="#60786D" Text="Voltar sem salvar" Clicked="Cancelar_Clicked"/>
+</VerticalStackLayout></ScrollView>
+</ContentPage>

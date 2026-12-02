@@ -1,0 +1,17 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ControleDespesas.Views.ResumoPage">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="14">
+ <Label Text="Resumo financeiro" FontSize="26" FontAttributes="Bold"/>
+ <Label Text="Acompanhe suas finanças" TextColor="#62766D"/>
+ <Border BackgroundColor="#23634B" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="20">
+  <VerticalStackLayout Spacing="7"><Label Text="Saldo atual" TextColor="White"/><Label x:Name="lbSaldo" FontSize="32" FontAttributes="Bold" TextColor="White"/></VerticalStackLayout>
+ </Border>
+ <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+  <Border BackgroundColor="White" Stroke="#DCE7E1" StrokeShape="RoundRectangle 12" Padding="12"><VerticalStackLayout Spacing="8"><Label Text="Receitas recebidas" FontSize="13"/><Label x:Name="lbReceitas" FontSize="19" FontAttributes="Bold" TextColor="#23634B"/></VerticalStackLayout></Border>
+  <Border Grid.Column="1" BackgroundColor="White" Stroke="#DCE7E1" StrokeShape="RoundRectangle 12" Padding="12"><VerticalStackLayout Spacing="8"><Label Text="Despesas pagas" FontSize="13"/><Label x:Name="lbDespesas" FontSize="19" FontAttributes="Bold" TextColor="#AD4545"/></VerticalStackLayout></Border>
+ </Grid>
+ <Border BackgroundColor="#FFF5E4" Stroke="#EAD9B9" StrokeShape="RoundRectangle 12" Padding="15"><VerticalStackLayout Spacing="6"><Label Text="Despesas pendentes"/><Label x:Name="lbPendentes" FontSize="22" FontAttributes="Bold" TextColor="#80551E"/></VerticalStackLayout></Border>
+ <Border BackgroundColor="White" Stroke="#DCE7E1" StrokeShape="RoundRectangle 12" Padding="15"><VerticalStackLayout Spacing="6"><Label Text="Saldo previsto (inclui pendências)"/><Label x:Name="lbPrevisto" FontSize="22" FontAttributes="Bold"/></VerticalStackLayout></Border>
+ <Border BackgroundColor="White" Stroke="#DCE7E1" StrokeShape="RoundRectangle 12" Padding="15"><VerticalStackLayout Spacing="8"><Label Text="Despesas por categoria" FontSize="18" FontAttributes="Bold"/><Label Text="Inclui despesas pagas e pendentes" FontSize="12" TextColor="#62766D"/><Label x:Name="lbCategorias" LineBreakMode="WordWrap"/></VerticalStackLayout></Border>
+ <Button Text="Atualizar" Clicked="Atualizar_Clicked"/><Button Text="Voltar ao início" BackgroundColor="#60786D" Clicked="Voltar_Clicked"/>
+</VerticalStackLayout></ScrollView>
+</ContentPage>
